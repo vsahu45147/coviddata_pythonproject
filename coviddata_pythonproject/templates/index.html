@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>COVID-19 Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    table, th, td {
+      border: 1px solid green;
+      text-align: center;
+      padding: 10px;
+    }
+
+    table.center {
+      margin: auto;
+    }
+
+    .u {
+      border-radius: 10px;
+      padding: 5px;
+    }
+
+    div {
+      background-image: url("covid-19.jpg");
+      background-color: yellow;
+      padding: 20px;
+    }
+
+    button, input[type="submit"], input[type="reset"] {
+      background-color: red;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .z {
+      width: 400px;
+      height: 200px;
+    }
+
+    select.u {
+      width: 120px;
+    }
+  </style>
+</head>
+<body>
+<div style="border: 10px outset blue;">
+  <h1>
+    <center>
+      <marquee><i><font color="red"><b>COVID-19 PREDICTION FROM SYMPTOMS USING MACHINE LEARNING</b></font></i></marquee>
+    </center>
+  </h1>
+
+  <center>
+    <img class="z" src="{{ url_for('static',filename='covid-19.jpg') }}">
+  </center>
+
+  <form action="/predict" method="post" id="covidForm">
+    <table class="center">
+      <tr>
+        <th><i><font size="5">Symptoms</font></i></th>
+        <th><i><font size="5">Input</font></i></th>
+        <th><i><font size="5">Symptoms</font></i></th>
+        <th><i><font size="5">Input</font></i></th>
+      </tr>
+
+      <!-- Row 1 -->
+      <tr>
+        <td>Breathing Problem:</td>
+        <td><select class="u" id="bp" name="a">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Fever:</td>
+        <td><select class="u" id="f" name="b">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Row 2 -->
+      <tr>
+        <td>Dry Cough:</td>
+        <td><select class="u" id="dc" name="c">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Sore throat:</td>
+        <td><select class="u" id="st" name="d">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Row 3 -->
+      <tr>
+        <td>Running Nose:</td>
+        <td><select class="u" id="rn" name="e">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Asthma:</td>
+        <td><select class="u" id="a" name="f">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Row 4 -->
+      <tr>
+        <td>Chronic Lung Disease:</td>
+        <td><select class="u" id="cld" name="g">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Headache:</td>
+        <td><select class="u" id="h" name="h">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Row 5 -->
+      <tr>
+        <td>Heart Disease:</td>
+        <td><select class="u" id="hd" name="i">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Diabetes:</td>
+        <td><select class="u" id="d" name="j">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Row 6 -->
+      <tr>
+        <td>Hyper Tension:</td>
+        <td><select class="u" id="ht" name="k">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Abroad travel:</td>
+        <td><select class="u" id="at" name="l">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Row 7 -->
+      <tr>
+        <td>Contact with COVID Patient:</td>
+        <td><select class="u" id="ccp" name="m">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Attended Large Gathering:</td>
+        <td><select class="u" id="alg" name="n">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Row 8 -->
+      <tr>
+        <td>Visited Public Exposed Places:</td>
+        <td><select class="u" id="vpxp" name="o">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Family working in Public Exposed Places:</td>
+        <td><select class="u" id="fwpxp" name="p">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Row 9 -->
+      <tr>
+        <td>Wearing Masks:</td>
+        <td><select class="u" id="wm" name="q">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+        <td>Sanitization from Market:</td>
+        <td><select class="u" id="sm" name="r">
+          <option value="">Select</option><option>Yes</option><option>No</option></select></td>
+      </tr>
+
+      <!-- Buttons -->
+      <tr>
+        <td colspan="2"><input type="submit" value="Submit"></td>
+        <td colspan="2"><input type="reset" value="Reset"></td>
+      </tr>
+    </table>
+  </form>
+
+  <!-- Output -->
+  <h1>
+    <center>
+      <font color="red" size="6">{{ COVID_Prediction }}</font>
+    </center>
+  </h1>
+</div>
+
+<!-- JavaScript validation -->
+<script>
+  document.getElementById("covidForm").addEventListener("submit", function (event) {
+    const ids = [
+      "bp", "f", "dc", "st", "rn", "a", "cld", "h", "hd", "d",
+      "ht", "at", "ccp", "alg", "vpxp", "fwpxp", "wm", "sm"
+    ];
+
+    let valid = true;
+    let message = "";
+
+    ids.forEach(id => {
+      const val = document.getElementById(id).value.trim();
+      if (val === "") {
+        valid = false;
+        message += `Please select an option for: ${id}\n`;
+      }
+    });
+
+    if (!valid) {
+      alert(message);
+      event.preventDefault(); // prevent submission
+    }
+  });
+</script>
+
+</body>
+</html>
